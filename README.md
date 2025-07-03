@@ -82,7 +82,7 @@ brew install overmind
 gem install overmind
 ```
 
-You can read about installing on Ruby On Rails [here] (https://github.com/DarthSim/overmind/blob/master/packaging/rubygems/README.md)
+You can read about installing on Ruby On Rails [here](https://github.com/DarthSim/overmind/blob/master/packaging/rubygems/README.md)
 
 ### Download the latest Overmind release binary
 
