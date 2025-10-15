@@ -3,6 +3,7 @@ package start
 import (
 	"fmt"
 	"net"
+	"os"
 	"regexp"
 	"strconv"
 	"strings"
@@ -59,6 +60,10 @@ func (c *commandCenter) Start() (err error) {
 func (c *commandCenter) Stop() {
 	c.stop = true
 	c.listener.Close()
+
+	if c.Network == "unix" {
+		os.Remove(c.SocketPath)
+	}
 }
 
 func (c *commandCenter) handleConnection(conn net.Conn) {
