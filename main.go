@@ -160,6 +160,23 @@ func setupEchoCmd() cli.Command {
 	}
 }
 
+func setupGetProcessInfoCmd() cli.Command {
+	c := cmdGetProcessInfoHandler{}
+
+	return cli.Command{
+		Name:      "info",
+		Usage:     "Prints connection info (port, PID, status) for running processes",
+		Action:    c.Run,
+		ArgsUsage: "[process name...]",
+		Flags: append(
+			[]cli.Flag{
+				cli.BoolFlag{Name: "json, j", Usage: "Output in JSON format", Destination: &c.JSON},
+			},
+			socketFlags(&c.SocketPath, &c.Network)...,
+		),
+	}
+}
+
 func setupStatusCmd() cli.Command {
 	c := cmdStatusHandler{}
 
@@ -198,6 +215,7 @@ func main() {
 		setupRunCmd(),
 		setupEchoCmd(),
 		setupStatusCmd(),
+		setupGetProcessInfoCmd(),
 	}
 
 	app.Run(os.Args)
