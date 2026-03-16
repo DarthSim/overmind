@@ -255,6 +255,17 @@ $ OVERMIND_AUTO_RESTART=all overmind start
 > [!NOTE] 
 > `OVERMIND_CAN_DIE` supersedes `OVERMIND_AUTO_RESTART`; if you want a restarting process, only put it in `OVERMIND_AUTO_RESTART` 
 
+#### Specifying stop signals
+
+By default, Overmind sends `SIGINT` to processes when stopping them. You can customize the signal sent to individual processes using the `-i` flag:
+
+```bash
+$ overmind start -i web=TERM,worker=QUIT
+$ OVERMIND_STOP_SIGNALS=web=TERM,worker=QUIT overmind start
+```
+
+The value is a comma-separated list of `process=signal` pairs. Supported signals are: `ABRT`, `INT`, `KILL`, `QUIT`, `STOP`, `TERM`, `USR1`, `USR2`.
+
 #### Specifying the colors
 
 Overmind colorizes process names with different colors. It may happen that these colors don't match well with your color scheme. In that case, you can specify your own colors using xterm color codes:
